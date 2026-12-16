@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import { getCategory } from "@/data/categories";
-import { formatPrice } from "@/lib/productUtils";
+import { formatPrice, thumbClass } from "@/lib/productUtils";
 
 /** Teaser row for products with status "coming-soon". Not clickable — nothing to buy yet. */
 export default function ComingSoonStrip({ products, title = "On the way" }) {
@@ -17,7 +17,7 @@ export default function ComingSoonStrip({ products, title = "On the way" }) {
           {products.map((p) => (
             <li key={p.id} className="flex items-center gap-4 rounded-2xl border border-line bg-bg-2 p-2 pr-5">
               <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-xl">
-                <Image src={p.image} alt="" fill sizes="48px" className="object-cover grayscale" style={{ objectPosition: p.imagePosition }} />
+                <Image src={p.image} alt="" fill sizes="48px" className={thumbClass(p)} style={{ objectPosition: p.imagePosition }} />
               </span>
               <span>
                 <span className="block font-medium leading-tight">{p.title}</span>

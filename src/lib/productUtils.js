@@ -193,6 +193,16 @@ export function getCardCtaLabel(product) {
   return getCategory(product.category)?.cta || "View Details";
 }
 
+/** True when the product image is a finished cover design (shown in full colour). */
+export function hasCoverArt(product) {
+  return Boolean(product?.image?.startsWith("/assets/products/"));
+}
+
+/** Classes for small square/portrait thumbnails of a product image. */
+export function thumbClass(product) {
+  return hasCoverArt(product) ? "object-cover" : "object-cover grayscale";
+}
+
 export function productHref(product) {
   return `/products/${product.slug}`;
 }

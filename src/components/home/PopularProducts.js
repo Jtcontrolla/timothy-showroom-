@@ -5,7 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
 import { getCategory } from "@/data/categories";
-import { formatPrice, productHref } from "@/lib/productUtils";
+import { formatPrice, hasCoverArt, productHref } from "@/lib/productUtils";
 
 /**
  * Popular products as an editorial index list — a deliberate contrast to the card grids.
@@ -32,7 +32,7 @@ export default function PopularProducts({ products }) {
               <span className="w-8 font-mono text-sm text-muted transition-colors group-hover:text-accent-ink sm:w-12">{String(i + 1).padStart(2, "0")}</span>
               <span className="flex min-w-0 items-center gap-4 sm:gap-6">
                 <span className="relative hidden h-16 w-14 shrink-0 overflow-hidden rounded-xl bg-bg-3 sm:block">
-                  <Image src={p.image} alt="" fill sizes="56px" className="cover-img object-cover" style={{ objectPosition: p.imagePosition }} />
+                  <Image src={p.image} alt="" fill sizes="56px" className={hasCoverArt(p) ? "object-cover" : "cover-img object-cover"} style={{ objectPosition: p.imagePosition }} />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-lg font-semibold tracking-[-0.02em] transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5 sm:text-2xl">

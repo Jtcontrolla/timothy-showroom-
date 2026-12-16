@@ -7,9 +7,12 @@ import { motion } from "framer-motion";
 import { Menu, Search } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import MobileMenu from "@/components/layout/MobileMenu";
+import dynamic from "next/dynamic";
 import { useSearch } from "@/components/providers/SearchProvider";
 import { siteConfig } from "@/data/siteConfig";
+
+// Loaded the first time the menu opens.
+const MobileMenu = dynamic(() => import("@/components/layout/MobileMenu"));
 
 export function isActivePath(pathname, href) {
   if (href === "/") return pathname === "/";
@@ -22,6 +25,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuUsed, setMenuUsed] = useState(false);
+  if (menuOpen && !menuUsed) setMenuUsed(true);
   const [hovered, setHovered] = useState(null);
   const lastY = useRef(0);
 
@@ -129,7 +134,7 @@ export default function Navbar() {
           </nav>
         </div>
       </header>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeHref={activeHref} onSearch={openSearch} />
+      {menuUsed && <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} activeHref={activeHref} onSearch={openSearch} />}
     </>
   );
 }

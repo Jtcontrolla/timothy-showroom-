@@ -26,7 +26,7 @@ function Spotlight({ product }) {
             {product.title}
           </Link>
         </h3>
-        <p className="mt-5 text-pretty leading-relaxed text-muted">{product.longDescription || product.description}</p>
+        <p className="mt-5 text-pretty leading-relaxed text-muted">{product.description}</p>
 
         {product.whatYouWillLearn?.length > 0 && (
           <ul className="mt-6 space-y-2.5">

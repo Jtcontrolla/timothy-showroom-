@@ -17,6 +17,7 @@ import {
   getNewReleases,
   getPaidProducts,
   getPopularProducts,
+  hasCoverArt,
 } from "@/lib/productUtils";
 import { getBlogPosts } from "@/lib/blog";
 import { buildMetadata } from "@/lib/seo";
@@ -39,6 +40,8 @@ export default async function HomePage() {
     format: p.format,
     image: p.image,
     imagePosition: p.imagePosition || "50% 50%",
+    art: hasCoverArt(p),
+    aspect: p.imageAspect || "1 / 1",
   }));
 
   // Real counts from the catalogue — no invented numbers.

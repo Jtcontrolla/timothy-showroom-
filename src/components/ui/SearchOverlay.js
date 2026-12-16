@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CornerDownLeft, Search, X } from "lucide-react";
-import { searchProducts } from "@/lib/productUtils";
+import { searchProducts, thumbClass } from "@/lib/productUtils";
 
 const SUGGESTIONS = ["AI", "Prompts", "Web Development", "Vibe Coding", "Cybersecurity", "Video", "Free"];
 
@@ -156,7 +156,7 @@ export default function SearchOverlay({ open, onClose, items }) {
                         className={`group flex w-full items-center gap-4 rounded-2xl p-2.5 text-left transition-colors ${i === active ? "bg-bg-3" : ""}`}
                       >
                         <span className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg bg-bg-3">
-                          <Image src={item.image} alt="" fill sizes="48px" className="object-cover grayscale" style={{ objectPosition: item.imagePosition }} />
+                          <Image src={item.image} alt="" fill sizes="48px" className={thumbClass(item)} style={{ objectPosition: item.imagePosition }} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate font-medium text-fg">{item.title}</span>
